@@ -1,9 +1,10 @@
 import { useEffect, useState } from "react";
 import { githubSnapshot, githubUser } from "../constants/index.js";
 
-const CACHE_KEY = `gh-stats:v1:${githubUser.toLowerCase()}`;
-/** Unauthenticated GitHub API calls allow 60 requests per hour per IP, so one fetch per tab per half hour is plenty. */
-const CACHE_TTL_MS = 30 * 60 * 1000;
+const CACHE_KEY = `gh-stats:v2:${githubUser.toLowerCase()}`;
+/** Unauthenticated GitHub API calls allow 60 requests per hour per IP, so one refresh an hour is plenty. */
+const CACHE_TTL_MS = 60 * 60 * 1000;
+const TIMEOUT_MS = 3000;
 const API_URL = `https://api.github.com/users/${githubUser}/repos?per_page=100&type=owner&sort=pushed`;
 
 const fallback = { ...githubSnapshot, source: "snapshot" };
@@ -30,39 +31,43 @@ export const summarizeRepos = (repos) => {
   };
 };
 
+/** `{ stats, fresh }` from localStorage, or `null` when there is no usable entry. */
 const readCache = () => {
   try {
-    const cached = JSON.parse(window.sessionStorage.getItem(CACHE_KEY));
-    if (cached?.savedAt && Date.now() - cached.savedAt < CACHE_TTL_MS) return cached.stats;
+    const cached = JSON.parse(window.localStorage.getItem(CACHE_KEY));
+    if (cached?.savedAt && cached.stats) return { stats: cached.stats, fresh: Date.now() - cached.savedAt < CACHE_TTL_MS };
   } catch {
-    // Blocked or corrupt storage: fetch again.
+    // Blocked or corrupt storage: use the snapshot and fetch again.
   }
   return null;
 };
 
 const writeCache = (stats) => {
   try {
-    window.sessionStorage.setItem(CACHE_KEY, JSON.stringify({ savedAt: Date.now(), stats }));
+    window.localStorage.setItem(CACHE_KEY, JSON.stringify({ savedAt: Date.now(), stats }));
   } catch {
     // Storage unavailable: the numbers still show for this page view.
   }
 };
 
 /**
- * Public repository stats for `githubUser`, fetched from the GitHub REST API
- * at most once per tab every 30 minutes (cached in sessionStorage). Starts
- * with, and falls back to, `githubSnapshot` from constants when the API is
- * rate limited, offline or blocked. `source` is "live" or "snapshot".
+ * Public repository stats for `githubUser`, stale-while-revalidate: the
+ * first render shows the numbers cached in localStorage (any age) or else
+ * `githubSnapshot` from constants, with no network wait. Only an entry older
+ * than 60 minutes is refreshed, in the background, with a 3-second timeout;
+ * a failed refresh (rate limit, offline, blocked) keeps what is shown.
+ * `source` is "live" or "snapshot".
  */
 export const useGitHubStats = () => {
   const [stats, setStats] = useState(() => {
     const cached = readCache();
-    return cached ? { ...cached, source: "live" } : fallback;
+    return cached ? { ...cached.stats, source: "live" } : fallback;
   });
 
   useEffect(() => {
-    if (readCache()) return undefined;
+    if (readCache()?.fresh) return undefined;
     const controller = new AbortController();
+    const timer = window.setTimeout(() => controller.abort(), TIMEOUT_MS);
 
     fetch(API_URL, { signal: controller.signal, headers: { Accept: "application/vnd.github+json" } })
       .then((response) => (response.ok ? response.json() : Promise.reject(new Error(`GitHub API ${response.status}`))))
@@ -73,10 +78,14 @@ export const useGitHubStats = () => {
         setStats({ ...summary, source: "live" });
       })
       .catch(() => {
-        // Keep the snapshot; nothing to surface to visitors.
-      });
+        // Keep what is shown; nothing to surface to visitors.
+      })
+      .finally(() => window.clearTimeout(timer));
 
-    return () => controller.abort();
+    return () => {
+      window.clearTimeout(timer);
+      controller.abort();
+    };
   }, []);
 
   return stats;

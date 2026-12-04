@@ -1,38 +1,14 @@
-import { Suspense, useCallback, useRef, useState } from "react";
+import { lazy, useCallback, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { Canvas, useFrame } from "@react-three/fiber";
-import { OrbitControls } from "@react-three/drei";
-import { Bloom, EffectComposer, ToneMapping } from "@react-three/postprocessing";
-import { ToneMappingMode } from "postprocessing";
 import { useMediaQuery } from "react-responsive";
 
-import HeroLights from "./HeroLights.jsx";
-import DeveloperRoom, { ROOM_LAYOUT } from "./DeveloperRoom.jsx";
-import DeveloperAvatar from "./DeveloperAvatar.jsx";
-import WorkstationHotspots from "./WorkstationHotspots.jsx";
-import CameraRig, { OVERVIEW } from "./CameraRig.jsx";
-import GltfModel from "../Models/GltfModel.jsx";
+import DeferredScene from "../Models/DeferredScene.jsx";
 import { Icon } from "../Icons.jsx";
 import { useLocalized } from "../../context/LanguageContext.jsx";
-import { heroScene, routes, ui } from "../../constants/index.js";
-import { assetUrl } from "../../utils/assets.js";
-import { heroPalettes, paletteFor } from "../Models/scenePalettes.js";
+import { routes, ui } from "../../constants/index.js";
 
-/** Gentle idle sway so the diorama feels alive even without interaction. */
-const SwayGroup = ({ children, ...props }) => {
-  const groupRef = useRef(null);
-
-  useFrame(({ clock }) => {
-    if (!groupRef.current) return;
-    groupRef.current.rotation.y = Math.sin(clock.elapsedTime * 0.25) * 0.06;
-  });
-
-  return (
-    <group ref={groupRef} {...props}>
-      {children}
-    </group>
-  );
-};
+// Three.js and the scene load after the first paint, in their own chunk.
+const HeroCanvas = lazy(() => import("./HeroCanvas.jsx"));
 
 const PRESETS = [
   { id: "overview", icon: "layers" },
@@ -51,7 +27,6 @@ const PRESETS = [
 const HeroExperience = ({ theme = "dark" }) => {
   const isTablet = useMediaQuery({ query: "(max-width: 1024px)" });
   const isMobile = useMediaQuery({ query: "(max-width: 768px)" });
-  const palette = paletteFor(heroPalettes, theme);
   const { hero: text } = useLocalized(ui);
   const navigate = useNavigate();
 
@@ -75,62 +50,29 @@ const HeroExperience = ({ theme = "dark" }) => {
 
   const onNavigate = (route) => navigate(routes[route] ?? routes.home);
 
+  // A manual orbit takes over from any preset in flight.
+  const onOrbitStart = () => {
+    rigRef.current?.stop();
+    setPreset(null);
+  };
+
   return (
     <div className="hero-scene">
       <div className="hero-canvas">
-        <Canvas
-          camera={{ position: OVERVIEW.position, fov: 45 }}
-          dpr={[1, 1.5]}
-          gl={{ antialias: true, powerPreference: "high-performance" }}
-        >
-          <HeroLights palette={palette} />
-
-          {/* On phones the canvas stays non-interactive for dragging so page scrolling works. */}
-          {!isMobile && (
-            <OrbitControls
-              ref={controlsRef}
-              enablePan={false}
-              enableZoom={!isTablet}
-              maxDistance={20}
-              minDistance={4}
-              minPolarAngle={Math.PI / 5}
-              maxPolarAngle={Math.PI / 2}
-              target={OVERVIEW.target}
-              onStart={() => {
-                // A manual orbit takes over from any preset in flight.
-                rigRef.current?.stop();
-                setPreset(null);
-              }}
-            />
-          )}
-          <CameraRig rigRef={rigRef} controlsRef={controlsRef} roomRef={roomRef} />
-
-          <Suspense fallback={null}>
-            <SwayGroup position={[0, isMobile ? -2 : -2.6, 0]} scale={isMobile ? 0.78 : isTablet ? 0.9 : 1}>
-              <group ref={roomRef} rotation={[0, -Math.PI / 4, 0]}>
-                <GltfModel
-                  url={assetUrl(heroScene.modelPath)}
-                  scale={heroScene.scale}
-                  position={heroScene.position}
-                  rotation={heroScene.rotation}
-                  fallback={<DeveloperRoom palette={palette} />}
-                />
-                <DeveloperAvatar
-                  position={ROOM_LAYOUT.seat.position}
-                  rotation={[0, ROOM_LAYOUT.seat.rotation[1] + Math.PI, 0]}
-                />
-                <WorkstationHotspots text={text} onNavigate={onNavigate} onTip={showTip} />
-              </group>
-            </SwayGroup>
-          </Suspense>
-
-          {!isMobile && (
-            <EffectComposer multisampling={4}>
-              <Bloom intensity={0.25} luminanceThreshold={0.95} luminanceSmoothing={0.2} mipmapBlur />
-              <ToneMapping mode={ToneMappingMode.ACES_FILMIC} />
-            </EffectComposer>
-          )}
-        </Canvas>
+        <DeferredScene>
+          <HeroCanvas
+            theme={theme}
+            isMobile={isMobile}
+            isTablet={isTablet}
+            text={text}
+            controlsRef={controlsRef}
+            rigRef={rigRef}
+            roomRef={roomRef}
+            onOrbitStart={onOrbitStart}
+            onNavigate={onNavigate}
+            showTip={showTip}
+          />
+        </DeferredScene>
       </div>
 
       {/* Hover tooltip for the screens and the tablet; its position is written by `showTip`. */}

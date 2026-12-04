@@ -8,7 +8,7 @@ import { useId } from "react";
  * so the drawing stays whole in a wide thumbnail row and in an 8:5 frame.
  */
 
-const MONO = "JetBrains Mono, ui-monospace, monospace";
+const MONO = "'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, monospace";
 const C = {
   ground: "#0e1014",
   grid: "#1a1d23",

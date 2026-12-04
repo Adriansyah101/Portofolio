@@ -96,9 +96,10 @@ export const releaseSources = {
 export const brandLogos = {
   asdp: {
     name: "PT ASDP Indonesia Ferry (Persero)",
-    sources: ["/images/asdp.png", "/images/asdp.svg"],
-    width: 1773,
-    height: 1220,
+    // A 360px WebP covers the logo's largest display size at 4x; the drawn emblem is the fallback.
+    sources: ["/images/asdp.webp"],
+    width: 360,
+    height: 248,
     emblem: "asdp",
   },
   ferizy: {
@@ -513,10 +514,10 @@ export const originalProjects = [
     tags: ["Unity", "C#", "Oculus Quest 2", "PCVR"],
     art: "airport",
     // The card shows the architecture schematic, with the demo video behind its play button.
-    // Set "images/vr-airport.jpg" to use the video's thumbnail instead. `poster` is the still
+    // Set "images/vr-airport.webp" to use the video's thumbnail instead. `poster` is the still
     // used on the small overview tile, where the schematic would be too small to read.
     image: null,
-    poster: "images/vr-airport.jpg",
+    poster: "images/vr-airport.webp",
     video: { youtubeId: "oLm0qSSHeiM", title: "Demo Aplikasi Simulasi Prosedur Bandara Menggunakan Virtual Reality" },
     links: [{ label: VIEW_SOURCE, shortLabel: VIEW_SOURCE_SHORT, href: links.vrAirportRepo, icon: "github" }],
     comparison: null,
@@ -536,7 +537,7 @@ export const originalProjects = [
     ),
     tags: ["GML", tx("2D Kinematics", "Kinematika 2D"), tx("Collision Detection", "Deteksi Tabrakan"), "Windows"],
     art: "warplane",
-    // Architecture schematic with the recording behind its play button; "images/war-plane-1945.jpg" shows the thumbnail instead.
+    // Architecture schematic with the recording behind its play button; "images/war-plane-1945.webp" shows the thumbnail instead.
     image: null,
     video: { youtubeId: "LXDtVyzX5zQ", title: "War Plane 1945 - Demo" },
     links: [
@@ -2036,14 +2037,17 @@ export const expCards = [
  * Field Documentation on `/journey` (under the Operational Breakdown), in
  * display order. The files in `public/images/journey/` are web exports with
  * every face but the owner's blurred and no EXIF or GPS data; keep it that way
- * when adding photos. `width` / `height` are the files' pixel sizes. Thumbnails
+ * when adding photos. `src` is a WebP at most 1200px wide and under 150 KB
+ * (the lightbox), `thumb` a 600px-wide WebP (the grid); `width` / `height`
+ * are `src`'s pixel sizes, and the thumbnail has the same aspect. Thumbnails
  * frame the top of each photo; `position` (CSS object-position) moves the frame
  * to the people when the top is only sky.
  */
 export const fieldDocs = [
   {
     id: "taa-golive-field",
-    src: "images/journey/taa-golive-field.jpg",
+    src: "images/journey/taa-golive-field.webp",
+    thumb: "images/journey/taa-golive-field-thumb.webp",
     position: "center 68%",
     width: 1200,
     height: 1600,
@@ -2055,9 +2059,10 @@ export const fieldDocs = [
   },
   {
     id: "taa-golive-warroom",
-    src: "images/journey/taa-golive-warroom.jpg",
-    width: 1600,
-    height: 1200,
+    src: "images/journey/taa-golive-warroom.webp",
+    thumb: "images/journey/taa-golive-warroom-thumb.webp",
+    width: 1200,
+    height: 900,
     place: tx("Tanjung Api-Api Harbor", "Pelabuhan Tanjung Api-Api"),
     caption: tx(
       "Cross-team go-live monitoring and deployment command room at Tanjung Api-Api Harbor.",
@@ -2066,9 +2071,10 @@ export const fieldDocs = [
   },
   {
     id: "sby-port-overview",
-    src: "images/journey/sby-port-overview.jpg",
-    width: 1280,
-    height: 960,
+    src: "images/journey/sby-port-overview.webp",
+    thumb: "images/journey/sby-port-overview-thumb.webp",
+    width: 1200,
+    height: 900,
     place: tx("Surabaya Harbor", "Pelabuhan Surabaya"),
     caption: tx(
       "Operational site readiness and port lane infrastructure at Surabaya Harbor.",
@@ -2077,7 +2083,8 @@ export const fieldDocs = [
   },
   {
     id: "sby-omron-barrier-install",
-    src: "images/journey/sby-omron-barrier-install.jpg",
+    src: "images/journey/sby-omron-barrier-install.webp",
+    thumb: "images/journey/sby-omron-barrier-install-thumb.webp",
     position: "center 30%",
     width: 1200,
     height: 1600,

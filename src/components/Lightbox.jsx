@@ -63,6 +63,7 @@ const Lightbox = ({ items, index, onChange, onClose, labels }) => {
               width={item.width}
               height={item.height}
               alt={item.caption}
+              decoding="async"
               className="lightbox-image"
             />
             <figcaption className="lightbox-caption">

@@ -1,10 +1,13 @@
-import { useEffect, useRef, useState } from "react";
+import { lazy, useEffect, useRef, useState } from "react";
 
-import ContactExperience from "../components/Models/ContactExperience.jsx";
+import DeferredScene from "../components/Models/DeferredScene.jsx";
 import { CheckIcon, CopyIcon, MailIcon, SendIcon } from "../components/Icons.jsx";
 import { useLocalized } from "../context/LanguageContext.jsx";
 import { useTheme } from "../context/ThemeContext.jsx";
 import { contactEmail, gmailComposeUrl, ui } from "../constants/index.js";
+
+// Three.js and the desk scene load after the first paint, in their own chunk.
+const ContactExperience = lazy(() => import("../components/Models/ContactExperience.jsx"));
 
 const COPIED_MS = 2200;
 const [EMAIL_USER, EMAIL_DOMAIN] = contactEmail.split("@");
@@ -105,7 +108,9 @@ const Contact = ({ intro = null, children = null }) => {
 
       <div className="contact-stage">
         <div className="contact-canvas">
-          <ContactExperience theme={theme} waveSignal={waveSignal} />
+          <DeferredScene>
+            <ContactExperience theme={theme} waveSignal={waveSignal} />
+          </DeferredScene>
         </div>
       </div>
     </section>

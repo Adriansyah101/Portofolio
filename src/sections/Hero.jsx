@@ -11,6 +11,9 @@ import { useLocalized } from "../context/LanguageContext.jsx";
 import { useTheme } from "../context/ThemeContext.jsx";
 import { heroContent as heroSource, routes, ui } from "../constants/index.js";
 
+// Registered here, not in App: only the home page animates with GSAP, so other routes never load it.
+gsap.registerPlugin(useGSAP);
+
 /**
  * Home command center. From 1024px up it is one split screen between the
  * navbar and the footer: name, role, a two-sentence bio, metrics and calls to

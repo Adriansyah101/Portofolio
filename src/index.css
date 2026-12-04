@@ -5,8 +5,8 @@
 /* -------------------------------------------------------------------------- */
 
 @theme {
-  --font-sans: "Inter", "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-sans: "Inter Variable", "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono Variable", "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 
   /* Calm, low-saturation palette: obsidian canvas, flat #111215 surfaces with
      1px white/8 hairlines, off-white headings, zinc body copy and one muted
@@ -1590,6 +1590,15 @@
 
   .hero-canvas {
     @apply relative h-[340px] min-h-0 flex-none sm:h-[420px] md:h-auto md:flex-1;
+  }
+
+  /* While a 3D scene's chunk loads: a quiet spinner centred on the stage, out of the layout flow. */
+  .scene-loading {
+    @apply flex-center pointer-events-none absolute inset-0;
+  }
+
+  .scene-spinner {
+    @apply size-7 animate-spin rounded-full border-2 border-white/10 border-t-accent-cyan;
   }
 
   /* Pills over the bottom of the canvas: centred on phones, bottom-right beside the copy. */

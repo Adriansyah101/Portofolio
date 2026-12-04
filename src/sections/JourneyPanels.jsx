@@ -114,8 +114,9 @@ const FieldDocumentation = () => {
               onClick={() => setOpen(index)}
               aria-label={format(text.open, { caption: photo.caption })}
             >
+              {/* The grid loads the 600px thumbnail; the lightbox opens the full photo. */}
               <img
-                src={assetUrl(photo.src)}
+                src={assetUrl(photo.thumb ?? photo.src)}
                 width={photo.width}
                 height={photo.height}
                 alt=""
@@ -124,8 +125,9 @@ const FieldDocumentation = () => {
                 style={photo.position ? { objectPosition: photo.position } : undefined}
               />
             </button>
-            <p className="mt-1.5 truncate text-xs text-blue-50" title={photo.caption}>
-              {photo.caption}
+            {/* The place, never clipped; the full caption is in the lightbox, the tooltip and the button's label. */}
+            <p className="mt-1.5 text-xs text-balance wrap-break-word text-blue-50" title={photo.caption}>
+              {photo.place}
             </p>
           </li>
         ))}

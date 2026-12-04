@@ -1,15 +1,11 @@
 import { lazy, Suspense } from "react";
 import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
-import { gsap } from "gsap";
-import { useGSAP } from "@gsap/react";
 
 import NavBar from "./components/NavBar.jsx";
 import ScrollToTop from "./components/ScrollToTop.jsx";
 import Footer from "./sections/Footer.jsx";
 import { useLocalized } from "./context/LanguageContext.jsx";
 import { legacyRedirects, ui } from "./constants/index.js";
-
-gsap.registerPlugin(useGSAP);
 
 // Each page is its own chunk: the archive page never downloads Three.js, and
 // leaving a 3D page unmounts its <Canvas>, which disposes the WebGL context.

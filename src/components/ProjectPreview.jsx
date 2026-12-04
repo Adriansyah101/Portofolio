@@ -45,7 +45,7 @@ const PipelineArt = ({ label }) => {
       <rect width="800" height="500" fill="url(#pipe-grid)" />
       <rect width="800" height="500" fill="url(#pipe-glow)" />
 
-      <g fontFamily="JetBrains Mono, monospace">
+      <g fontFamily="'JetBrains Mono Variable', 'JetBrains Mono', monospace">
         {stages.map((stage, index) => {
           const x = 40 + index * 150;
           return (
@@ -125,7 +125,7 @@ const NiskalaArt = ({ label }) => (
       y="350"
       dx="7"
       textAnchor="middle"
-      fontFamily="'Segoe UI Variable Display', 'Segoe UI', Inter, sans-serif"
+      fontFamily="'Segoe UI Variable Display', 'Segoe UI', 'Inter Variable', Inter, sans-serif"
       fontSize="45"
       fontWeight="300"
       letterSpacing="0.32em"
@@ -138,7 +138,7 @@ const NiskalaArt = ({ label }) => (
       y="384"
       dx="4"
       textAnchor="middle"
-      fontFamily="'Segoe UI Variable Text', 'Segoe UI', Inter, sans-serif"
+      fontFamily="'Segoe UI Variable Text', 'Segoe UI', 'Inter Variable', Inter, sans-serif"
       fontSize="18"
       fontWeight="600"
       letterSpacing="0.42em"
@@ -275,6 +275,7 @@ const ProjectPreview = ({ art, image, imagePosition, video, videoMode = "inline"
         src={src}
         alt={video ? "" : alt}
         loading="lazy"
+        decoding="async"
         style={imagePosition ? { objectPosition: imagePosition } : undefined}
         onError={() => setFailed(true)}
       />

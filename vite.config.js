@@ -49,6 +49,9 @@ export default defineConfig({
             return "three";
           }
           if (id.includes("gsap")) return "gsap";
+          // Vendor code changes only with a dependency update, so these chunks
+          // stay cached across content releases of the site.
+          if (/[\\/]node_modules[\\/](react-router|react-router-dom|cookie|set-cookie-parser)[\\/]/.test(id)) return "router";
           if (/[\\/]node_modules[\\/](react|react-dom|scheduler)[\\/]/.test(id)) return "react";
           return undefined;
         },
