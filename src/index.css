@@ -131,6 +131,18 @@
   }
 }
 
+/* Home entrance: rise by `--rise` (40px default) and fade in. Transform only, so nothing reflows. */
+@keyframes heroRise {
+  from {
+    opacity: 0;
+    transform: translateY(var(--rise, 40px));
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
 @keyframes sectionIn {
   from {
     opacity: 0;
@@ -460,6 +472,36 @@
 
   .hero-text {
     @apply flex flex-col gap-3 md:gap-4 lg:gap-[clamp(0.375rem,1.2vh,0.875rem)];
+  }
+
+  /*
+   * Entrance, in CSS so it costs the main thread nothing: the name and role
+   * rise first (0.18s apart), then the eyebrow, bio, metrics and actions
+   * (0.12s apart from 0.5s). `both` holds the start frame until each delay ends.
+   */
+  .hero-text > * {
+    animation: heroRise 0.9s cubic-bezier(0.45, 0, 0.55, 1) both;
+  }
+
+  .hero-text > :nth-child(2) {
+    animation-delay: 0.18s;
+  }
+
+  .hero-reveal {
+    --rise: 24px;
+    animation: heroRise 0.8s cubic-bezier(0.33, 1, 0.68, 1) 0.5s both;
+  }
+
+  .hero-copy > .hero-reveal:nth-child(3) {
+    animation-delay: 0.62s;
+  }
+
+  .hero-copy > .hero-reveal:nth-child(4) {
+    animation-delay: 0.74s;
+  }
+
+  .hero-copy > .hero-reveal:nth-child(5) {
+    animation-delay: 0.86s;
   }
 
   .hero-text h1 {
@@ -1545,6 +1587,8 @@
 
   .page-enter,
   .catalog-section,
+  .hero-text > *,
+  .hero-reveal,
   .cta-button .arrow-wrapper svg {
     animation: none !important;
   }

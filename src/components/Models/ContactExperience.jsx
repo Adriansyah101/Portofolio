@@ -1,9 +1,11 @@
-import { Suspense } from "react";
+import { Suspense, useCallback, useState } from "react";
 import { Canvas } from "@react-three/fiber";
 import { OrbitControls } from "@react-three/drei";
 import { useMediaQuery } from "react-responsive";
 
 import GltfModel from "./GltfModel.jsx";
+import { SceneLoading } from "./DeferredScene.jsx";
+import { ShaderWarmup, StagedMount, configureRenderer, scenePixelRatio } from "./sceneRuntime.js";
 import DeveloperAvatar from "../HeroModels/DeveloperAvatar.jsx";
 import {
   Chair,
@@ -95,49 +97,72 @@ const Studio = ({ palette }) => {
  * Contact desk with the seated developer avatar, who waves on load, when
  * hovered or clicked, and whenever `waveSignal` increments (the visitor
  * reaches for one of the Gmail options). No text is drawn over the scene.
- * `theme` ("dark" | "light") selects the studio palette.
+ * `theme` ("dark" | "light") selects the studio palette. The render loop
+ * starts once every shader is compiled (`ShaderWarmup`) and runs only while
+ * `active` (tab visible, stage on screen).
  */
-const ContactExperience = ({ theme = "dark", waveSignal = 0 }) => {
+const ContactExperience = ({ theme = "dark", waveSignal = 0, active = true }) => {
   const isMobile = useMediaQuery({ query: "(max-width: 768px)" });
   const { contact: text } = useLocalized(ui);
+  const [compiled, setCompiled] = useState(false);
+  const onCompiled = useCallback(() => setCompiled(true), []);
 
   return (
-    // `flat` disables tone mapping so the fog and floor match the CSS panel colour exactly.
-    <Canvas shadows flat camera={{ position: [0, 3, 7], fov: 45 }} dpr={[1, 1.5]} aria-label={text.sceneLabel}>
-      <Studio palette={paletteFor(contactPalettes, theme)} />
+    <>
+      {/* `flat` disables tone mapping so the fog and floor match the CSS panel colour exactly. */}
+      <Canvas
+        shadows
+        flat
+        camera={{ position: [0, 3, 7], fov: 45 }}
+        dpr={scenePixelRatio()}
+        frameloop={compiled && active ? "always" : "never"}
+        onCreated={configureRenderer}
+        aria-label={text.sceneLabel}
+      >
+        <Studio palette={paletteFor(contactPalettes, theme)} />
 
-      {!isMobile && (
-        <OrbitControls
-          enablePan={false}
-          enableZoom={false}
-          minPolarAngle={Math.PI / 5}
-          maxPolarAngle={Math.PI / 2}
-          minAzimuthAngle={-Math.PI / 3}
-          maxAzimuthAngle={Math.PI / 3}
-        />
-      )}
-
-      <Suspense fallback={null}>
-        <group position={[0, FLOOR_Y, 0]} rotation={[0, -0.45, 0]} scale={isMobile ? 0.85 : 1}>
-          <GltfModel
-            url={assetUrl(contactScene.modelPath)}
-            scale={contactScene.scale}
-            position={contactScene.position}
-            rotation={contactScene.rotation}
-            shadows
-            fallback={<ContactDesk />}
+        {!isMobile && (
+          <OrbitControls
+            enablePan={false}
+            enableZoom={false}
+            minPolarAngle={Math.PI / 5}
+            maxPolarAngle={Math.PI / 2}
+            minAzimuthAngle={-Math.PI / 3}
+            maxAzimuthAngle={Math.PI / 3}
           />
-          <DeveloperAvatar
-            position={SEAT.position}
-            rotation={SEAT.rotation}
-            screenYaw={SEAT.screenYaw}
-            waveSignal={waveSignal}
-          >
-            <Chair rotation={[0, Math.PI, 0]} color="#2f2d2a" accent="#57534e" />
-          </DeveloperAvatar>
-        </group>
-      </Suspense>
-    </Canvas>
+        )}
+
+        <Suspense fallback={null}>
+          <group position={[0, FLOOR_Y, 0]} rotation={[0, -0.45, 0]} scale={isMobile ? 0.85 : 1}>
+            {/* Built in turns (desk, avatar), then compiled. */}
+            <StagedMount
+              stages={[
+                <GltfModel
+                  key="desk"
+                  url={assetUrl(contactScene.modelPath)}
+                  scale={contactScene.scale}
+                  position={contactScene.position}
+                  rotation={contactScene.rotation}
+                  shadows
+                  fallback={<ContactDesk />}
+                />,
+                <DeveloperAvatar
+                  key="avatar"
+                  position={SEAT.position}
+                  rotation={SEAT.rotation}
+                  screenYaw={SEAT.screenYaw}
+                  waveSignal={waveSignal}
+                >
+                  <Chair rotation={[0, Math.PI, 0]} color="#2f2d2a" accent="#57534e" />
+                </DeveloperAvatar>,
+                <ShaderWarmup key="warmup" onReady={onCompiled} />,
+              ]}
+            />
+          </group>
+        </Suspense>
+      </Canvas>
+      {!compiled && <SceneLoading />}
+    </>
   );
 };
 

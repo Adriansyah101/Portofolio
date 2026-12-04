@@ -2,7 +2,7 @@ import { lazy, useCallback, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useMediaQuery } from "react-responsive";
 
-import DeferredScene from "../Models/DeferredScene.jsx";
+import DeferredScene, { useScenePlayback } from "../Models/DeferredScene.jsx";
 import { Icon } from "../Icons.jsx";
 import { useLocalized } from "../../context/LanguageContext.jsx";
 import { routes, ui } from "../../constants/index.js";
@@ -30,6 +30,9 @@ const HeroExperience = ({ theme = "dark" }) => {
   const { hero: text } = useLocalized(ui);
   const navigate = useNavigate();
 
+  const stageRef = useRef(null);
+  // Renders only while the tab is visible and the stage is on screen.
+  const active = useScenePlayback(stageRef);
   const controlsRef = useRef(null);
   const roomRef = useRef(null);
   const rigRef = useRef(null);
@@ -58,10 +61,11 @@ const HeroExperience = ({ theme = "dark" }) => {
 
   return (
     <div className="hero-scene">
-      <div className="hero-canvas">
+      <div ref={stageRef} className="hero-canvas">
         <DeferredScene>
           <HeroCanvas
             theme={theme}
+            active={active}
             isMobile={isMobile}
             isTablet={isTablet}
             text={text}

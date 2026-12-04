@@ -1,6 +1,6 @@
 import { lazy, useEffect, useRef, useState } from "react";
 
-import DeferredScene from "../components/Models/DeferredScene.jsx";
+import DeferredScene, { useScenePlayback } from "../components/Models/DeferredScene.jsx";
 import { CheckIcon, CopyIcon, MailIcon, SendIcon } from "../components/Icons.jsx";
 import { useLocalized } from "../context/LanguageContext.jsx";
 import { useTheme } from "../context/ThemeContext.jsx";
@@ -25,6 +25,9 @@ const [EMAIL_USER, EMAIL_DOMAIN] = contactEmail.split("@");
 const Contact = ({ intro = null, children = null }) => {
   const [copied, setCopied] = useState(false);
   const copyTimer = useRef(null);
+  const stageRef = useRef(null);
+  // The desk renders only while the tab is visible and the stage is on screen.
+  const active = useScenePlayback(stageRef);
   // Bumped whenever the visitor reaches for one of the email options: the 3D developer waves.
   const [waveSignal, setWaveSignal] = useState(0);
   const wave = () => setWaveSignal((value) => value + 1);
@@ -107,9 +110,9 @@ const Contact = ({ intro = null, children = null }) => {
       </div>
 
       <div className="contact-stage">
-        <div className="contact-canvas">
+        <div ref={stageRef} className="contact-canvas">
           <DeferredScene>
-            <ContactExperience theme={theme} waveSignal={waveSignal} />
+            <ContactExperience theme={theme} waveSignal={waveSignal} active={active} />
           </DeferredScene>
         </div>
       </div>
