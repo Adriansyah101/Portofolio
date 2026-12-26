@@ -1,24 +1,54 @@
-import { copyFileSync } from "node:fs";
+import { copyFileSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 import tailwindcss from "@tailwindcss/vite";
 
+const SITE_URL = "https://adriansyahpn.com/";
+
 /**
- * GitHub Pages has no rewrite rules: a direct load of a client route such as
- * /projects/niskala finds no file and serves 404.html. A copy of index.html
- * under that name boots the app there, and React Router renders the route.
+ * Client routes that exist at build time. Keep in sync with `routes` and the
+ * note slugs in src/constants/index.js, and with public/sitemap.xml.
+ */
+const STATIC_ROUTES = [
+  "projects",
+  "projects/niskala",
+  "projects/ios-loader",
+  "projects/mac-loader",
+  "journey",
+  "notes",
+  "notes/gles-ipad-to-windows",
+  "notes/hybrid-harbor-cloud-ticketing",
+  "notes/windows-system-guardrails",
+  "contact",
+];
+
+/**
+ * GitHub Pages has no rewrite rules, so a client route with no file of its
+ * own is answered by 404.html with status 404. Each static route gets
+ * `<route>/index.html` (status 200; Pages redirects `/route` to `/route/`)
+ * with its own canonical, og:url and twitter:url, which in index.html point
+ * at the home page. 404.html stays for unknown paths and boots the app there.
  */
 const spaFallback = () => {
   let outDir = "dist";
   return {
-    name: "spa-404-fallback",
+    name: "spa-static-routes",
     apply: "build",
     configResolved(config) {
       outDir = resolve(config.root, config.build.outDir);
     },
     closeBundle() {
-      copyFileSync(resolve(outDir, "index.html"), resolve(outDir, "404.html"));
+      const indexPath = resolve(outDir, "index.html");
+      const html = readFileSync(indexPath, "utf8");
+      const homeUrl = `"${SITE_URL}"`;
+      if (!html.includes(homeUrl)) throw new Error(`spa-static-routes: ${homeUrl} not found in index.html`);
+      for (const route of STATIC_ROUTES) {
+        const dir = resolve(outDir, route);
+        mkdirSync(dir, { recursive: true });
+        writeFileSync(resolve(dir, "index.html"), html.replaceAll(homeUrl, `"${SITE_URL}${route}/"`));
+      }
+      copyFileSync(indexPath, resolve(outDir, "404.html"));
     },
   };
 };

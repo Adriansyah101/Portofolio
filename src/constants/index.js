@@ -80,9 +80,9 @@ export const links = {
  * nothing breaks if not.
  */
 export const releaseSources = {
-  niskala: { repo: `${githubUser}/${NISKALA_REPO}`, fallbackTag: "V0.3.4", fallbackUrl: links.niskalaReleases },
+  niskala: { repo: `${githubUser}/${NISKALA_REPO}`, fallbackTag: "V0.4.0", fallbackUrl: links.niskalaReleases },
   "ios-loader": { repo: `${githubUser}/${IOS_LOADER_REPO}`, fallbackTag: "v1.0.3", fallbackUrl: links.iosLoaderReleases },
-  "mac-loader": { repo: `${githubUser}/${MAC_LOADER_REPO}`, fallbackTag: "V1.0.1", fallbackUrl: links.macLoaderReleases },
+  "mac-loader": { repo: `${githubUser}/${MAC_LOADER_REPO}`, fallbackTag: "V1.0.3", fallbackUrl: links.macLoaderReleases },
   "mac-loader-2": { repo: `${githubUser}/${MAC_LOADER_REPO_2}`, fallbackTag: "V1.0.0", fallbackUrl: links.macLoader2Releases },
 };
 
@@ -104,7 +104,7 @@ export const brandLogos = {
   },
   ferizy: {
     name: "Ferizy",
-    sources: ["/images/ferizy.svg", "/images/ferizy.png"],
+    sources: ["/images/ferizy.svg"],
     width: 99,
     height: 42,
     wordmark: "ferizy",
@@ -1049,6 +1049,41 @@ export const caseStudies = {
               "A repair that changes Windows asks first (--yes skips the question); the exit code is 3010 when a restart is needed.",
               "Perbaikan yang mengubah Windows akan bertanya dulu (--yes melewati pertanyaan); exit code 3010 berarti perlu restart.",
             ),
+          },
+        ],
+      },
+      {
+        id: "v0-4",
+        title: tx("Added in v0.4.0", "Tambahan di v0.4.0"),
+        blocks: [
+          {
+            type: "cards",
+            items: [
+              {
+                icon: "monitor",
+                title: "Display Driver Cleaner",
+                body: tx(
+                  "Removes GPU drivers or shader caches, with a Windows Update block and a one-time Safe Mode start that opens on this page.",
+                  "Menghapus driver GPU atau shader cache, dengan blokir Windows Update dan satu kali start ke Safe Mode yang langsung membuka halaman ini.",
+                ),
+              },
+              {
+                icon: "chip",
+                title: tx("Battery charge limit", "Batas pengisian baterai"),
+                body: tx(
+                  "A charge limit from 50% to 80% in Settings.",
+                  "Batas pengisian dari 50% hingga 80% di Settings.",
+                ),
+              },
+              {
+                icon: "layers",
+                title: tx("Settings and Options", "Settings dan Options"),
+                body: tx(
+                  "Settings in four tabs, and an Options button on each page for its extra settings.",
+                  "Settings dalam empat tab, dan tombol Options di setiap halaman untuk pengaturan tambahannya.",
+                ),
+              },
+            ],
           },
         ],
       },

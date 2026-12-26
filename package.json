@@ -2,7 +2,7 @@
   "name": "adriansyah-3d-portfolio",
   "private": true,
   "version": "1.0.0",
-  "description": "3D developer portfolio of Adriansyah Prasetya Nugraha — Systems, Graphics & Reverse Engineering Developer.",
+  "description": "Portfolio site of Adriansyah Prasetya Nugraha: Windows system utilities and user-space loaders for 32-bit iOS and macOS binaries.",
   "type": "module",
   "scripts": {
     "dev": "vite",
@@ -12,7 +12,6 @@
   "dependencies": {
     "@fontsource-variable/inter": "^5.3.0",
     "@fontsource-variable/jetbrains-mono": "^5.3.0",
-    "@gsap/react": "^2.1.2",
     "@react-three/drei": "^10.7.6",
     "@react-three/fiber": "^9.3.0",
     "@react-three/postprocessing": "^3.0.4",
