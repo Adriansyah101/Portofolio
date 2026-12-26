@@ -1094,12 +1094,12 @@
 
   /*
    * Desktop overview of the original group: the featured project as one wide
-   * card across the top (artwork beside the text), the other three originals
-   * as a row of small tiles under it (`is-tile`): a short strip of artwork,
+   * card across the top (artwork beside the text), the other four originals
+   * as two rows of small tiles under it (`is-tile`): a short strip of artwork,
    * the full summary, no video label.
    */
   .catalog.is-all .archive-grid.is-original {
-    @apply lg:grid-cols-3 lg:gap-3;
+    @apply lg:grid-cols-2 lg:gap-3;
   }
 
   .archive-card.is-compact.is-featured .project-preview {
@@ -1236,13 +1236,14 @@
     @apply rounded-none border-0 border-b border-black-50;
   }
 
-  /* Cards in centred rows: 1 / 2 / 3 per row, so a lone last card sits in the middle. */
+  /* Cards in centred rows: 1 / 2 per row, so a lone last card sits in the middle. */
   .archive-grid {
     @apply mt-8 grid grid-cols-1 gap-8 lg:mt-4 lg:gap-4 xl:gap-5;
   }
 
+  /* The featured card spans its row; the four other originals fill two rows of two. */
   .archive-grid.is-original {
-    @apply md:grid-cols-2 lg:grid-cols-3;
+    @apply md:grid-cols-2;
   }
 
   /* Two-column tablet layout: centre the odd card out instead of leaving it flush left

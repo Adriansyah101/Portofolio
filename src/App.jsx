@@ -27,9 +27,10 @@ const PageFallback = () => {
 };
 
 /**
- * Clean URLs (`/projects`, `/notes/:slug`). GitHub Pages answers a direct load
- * of any of them with `404.html`, a copy of `index.html` written at build time
- * (vite.config.js), so the app boots and renders the route.
+ * Clean URLs (`/projects/`, `/notes/:slug/`). Each static route has its own
+ * `<route>/index.html`, written at build time (vite.config.js). Unknown paths
+ * and the retired addresses in `legacyRedirects` get `404.html`, the same app
+ * with status 404, which renders NotFound or redirects.
  */
 const App = () => (
   <BrowserRouter>

@@ -7,6 +7,7 @@ import {
   AirportSchematic,
   IosLoaderSchematic,
   IosLoaderStrip,
+  LocalReelSchematic,
   MacLoaderSchematic,
   MacLoaderStrip,
   SidafSchematic,
@@ -152,6 +153,10 @@ const NiskalaArt = ({ label }) => (
 /** Accessible names for the artwork, in both languages. */
 const artLabels = {
   pipeline: tx("OpenGL ES render pipeline diagram", "Diagram pipeline render OpenGL ES"),
+  localreel: tx(
+    "Architecture schematic: the scan reads the video collection, builds FFmpeg previews and one HTML page, opened on the PC or served to phones over the LAN",
+    "Skema arsitektur: pemindaian membaca koleksi video, membuat pratinjau FFmpeg dan satu halaman HTML, dibuka di PC atau disajikan ke ponsel lewat LAN",
+  ),
   sidaf: tx(
     "Architecture schematic: browser, CodeIgniter controller, model, view and data store",
     "Skema arsitektur: browser, controller CodeIgniter, model, view, dan penyimpanan data",
@@ -185,6 +190,7 @@ const artLabels = {
 
 const artMap = {
   pipeline: PipelineArt,
+  localreel: LocalReelSchematic,
   sidaf: SidafSchematic,
   airport: AirportSchematic,
   warplane: WarplaneSchematic,

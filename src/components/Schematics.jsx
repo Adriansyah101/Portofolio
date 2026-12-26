@@ -137,6 +137,26 @@ export const SidafSchematic = ({ label }) => (
   </Frame>
 );
 
+/** LocalReel: the scan builds previews and one HTML page, opened on the PC or served to phones. */
+export const LocalReelSchematic = ({ label }) => (
+  <Frame label={label} caption="LOCALREEL · SCAN TO PAGE" note="C++20 · FFMPEG">
+    <Node x={40} y={200} w={150} h={76} label="COLLECTION" sub="videos · xlsx" />
+    <Node x={246} y={200} w={150} h={76} label="SCAN" sub="localreel scan" accent />
+    <Node x={448} y={200} w={150} h={76} label="HTML PAGE" sub="catalog · player" />
+    <Node x={650} y={200} w={110} h={76} label="PC" sub="browser" />
+    <Node x={246} y={334} w={150} h={70} label="FFMPEG" sub="sprite previews" dashed />
+    <Node x={448} y={334} w={150} h={70} label="SERVE" sub="/token/ · Range" />
+    <Node x={650} y={334} w={110} h={70} label="PHONE" sub="LAN" />
+    <Arrow points={[[190, 238], [246, 238]]} />
+    <Arrow points={[[396, 238], [448, 238]]} />
+    <Arrow points={[[598, 238], [650, 238]]} />
+    <Arrow points={[[321, 276], [321, 334]]} />
+    <Arrow points={[[396, 369], [422, 369], [422, 262], [448, 262]]} dashed />
+    <Arrow points={[[523, 276], [523, 334]]} />
+    <Arrow points={[[598, 369], [650, 369]]} />
+  </Frame>
+);
+
 /** VR Simulation Airport: scene tree, XR rig and the two headset targets. */
 export const AirportSchematic = ({ label }) => (
   <Frame label={label} caption="VR AIRPORT · UNITY XR" note="UNITY · C#">

@@ -50,6 +50,8 @@ export const links = {
   githubProfile: GITHUB,
   niskalaRepo: `${GITHUB}/${NISKALA_REPO}`,
   niskalaReleases: `${GITHUB}/${NISKALA_REPO}/releases`,
+  localreelRepo: `${GITHUB}/localreel`,
+  localreelRelease: `${GITHUB}/localreel/releases/tag/v1.1.0`,
   sidafRepo: `${GITHUB}/sidaf`,
   vrAirportRepo: `${GITHUB}/VR-Simulation-Airport`,
   warPlaneRepo: `${GITHUB}/War-Plane-1945`,
@@ -132,8 +134,8 @@ export const routes = {
  * showing the 404 page.
  */
 export const legacyRedirects = {
-  "/projects/gt-racing": "/projects/ios-loader",
-  "/projects/gangstar": "/projects/mac-loader",
+  "/projects/gt-racing": "/projects/ios-loader/",
+  "/projects/gangstar": "/projects/mac-loader/",
 };
 
 /** "Projects" stays active on its case-study sub-routes (`/projects/*`). */
@@ -280,8 +282,8 @@ export const ui = {
     eyebrow: tx("Projects", "Proyek"),
     title: tx("Original Software & Legacy Preservation", "Software Original & Preservasi Klasik"),
     description: tx(
-      "Four original applications built from scratch, and two binary loaders that run 32-bit iPad and Mac software natively on Windows and Linux x86.",
-      "Empat aplikasi original yang dibangun dari nol, serta dua loader biner yang menjalankan software iPad dan Mac 32-bit secara native di Windows dan Linux x86.",
+      "Five original applications built from scratch, and two binary loaders that run 32-bit iPad and Mac software natively on Windows and Linux x86.",
+      "Lima aplikasi original yang dibangun dari nol, serta dua loader biner yang menjalankan software iPad dan Mac 32-bit secara native di Windows dan Linux x86.",
     ),
     featured: tx("Featured Project", "Proyek Unggulan"),
     catalogTitle: tx("Project catalog", "Katalog proyek"),
@@ -314,7 +316,7 @@ export const ui = {
     more: tx("More case studies", "Studi kasus lainnya"),
     offline: tx("Offline", "Offline"),
     replacedBy: tx("replaced by", "digantikan oleh"),
-    architectureLabel: tx("Leaderboard architecture", "Arsitektur leaderboard"),
+    architectureLabel: tx("Result sync architecture", "Arsitektur sinkronisasi hasil"),
     copy: tx("Copy", "Salin"),
     copied: tx("Copied", "Tersalin"),
   },
@@ -426,8 +428,8 @@ export const projectSections = {
     title: tx("Original Software", "Software Original"),
     badge: { label: tx("Original", "Original"), icon: "code" },
     description: tx(
-      "A Windows system utility, an information system and interactive 3D and 2D applications, written from scratch.",
-      "Utilitas sistem Windows, sistem informasi, serta aplikasi interaktif 3D dan 2D yang ditulis dari nol.",
+      "A Windows system utility, an offline video catalog, an information system and interactive 3D and 2D applications, written from scratch.",
+      "Utilitas sistem Windows, katalog video offline, sistem informasi, serta aplikasi interaktif 3D dan 2D yang ditulis dari nol.",
     ),
   },
   preservation: {
@@ -476,6 +478,29 @@ export const originalProjects = [
     links: [
       { label: VIEW_SOURCE, shortLabel: VIEW_SOURCE_SHORT, href: links.niskalaRepo, icon: "github" },
       { release: "niskala", label: RELEASE_TAG, href: links.niskalaReleases, icon: "tag" },
+    ],
+    comparison: null,
+  },
+  {
+    id: "localreel",
+    category: "original",
+    caseStudy: null,
+    shortTitle: "LocalReel",
+    subtitle: tx("Offline Video Catalog & LAN Server", "Katalog Video Offline & Server LAN"),
+    platform: ORIGINAL_BADGE,
+    platformIcon: "server",
+    categoryLabel: tx("Media Utility", "Utilitas Media"),
+    description: tx(
+      "Offline video catalog: scans a local collection, builds FFmpeg hover previews and writes one HTML page that plays it in the browser or on phones over the LAN. Updates install only after a SHA-256 check.",
+      "Katalog video offline: memindai koleksi lokal, membuat pratinjau hover dengan FFmpeg, dan menulis satu halaman HTML yang memutarnya di browser atau di ponsel lewat LAN. Pembaruan dipasang hanya setelah lolos cek SHA-256.",
+    ),
+    tags: ["C++20", "FFmpeg", tx("LAN HTTP Server", "Server HTTP LAN"), "Windows & Linux"],
+    art: "localreel",
+    image: null,
+    links: [
+      { label: VIEW_SOURCE, shortLabel: VIEW_SOURCE_SHORT, href: links.localreelRepo, icon: "github" },
+      // Static tag: an entry in `releaseSources` would add one GitHub API request per page load.
+      { label: tx("Release v1.1.0", "Rilis v1.1.0"), href: links.localreelRelease, icon: "tag" },
     ],
     comparison: null,
   },
@@ -615,7 +640,7 @@ export const preservationProjects = [
         id: "online",
         aspect: "Online",
         original: tx("Original servers, shut down", "Server asli, sudah dimatikan"),
-        modern: tx("Leaderboard on Cloudflare Workers + D1", "Leaderboard di Cloudflare Workers + D1"),
+        modern: tx("Result sync on Cloudflare Workers + D1", "Sinkronisasi hasil di Cloudflare Workers + D1"),
       },
       {
         id: "status",
@@ -691,7 +716,7 @@ export const preservationProjects = [
   },
 ];
 
-/** Every project, originals first: 4 original applications and the 2 binary loaders. */
+/** Every project, originals first: 5 original applications and the 2 binary loaders. */
 export const projects = [...originalProjects, ...preservationProjects];
 
 /* -------------------------------------------------------------------------- */
@@ -1437,18 +1462,18 @@ export const caseStudies = {
               },
               {
                 icon: "keyboard",
-                title: tx("Input & add-ons", "Input & add-on"),
+                title: tx("Input & extra content", "Input & konten tambahan"),
                 body: tx(
-                  "Keyboard, mouse and Xbox or PlayStation controllers with remappable keys. Add-on content built from editions the user owns loads from an `add-on` folder.",
-                  "Keyboard, mouse, serta controller Xbox atau PlayStation dengan tombol yang bisa diatur ulang. Konten add-on yang dibuat dari edisi milik pengguna dimuat dari folder `add-on`.",
+                  "Keyboard, mouse and Xbox or PlayStation controllers with remappable keys. Extra content built from editions the user owns loads from the `add-on` folder.",
+                  "Keyboard, mouse, serta controller Xbox atau PlayStation dengan tombol yang bisa diatur ulang. Konten tambahan yang dibuat dari edisi milik pengguna dimuat dari folder `add-on`.",
                 ),
               },
               {
                 icon: "cloud",
-                title: tx("Leaderboard", "Leaderboard"),
+                title: tx("Result sync", "Sinkronisasi hasil"),
                 body: tx(
-                  "The in-app leaderboard is kept locally and shared through a Cloudflare Worker backed by D1, replacing the shut-down original servers.",
-                  "Leaderboard di aplikasi disimpan lokal dan dibagikan lewat Cloudflare Worker berbasis D1, menggantikan server asli yang sudah dimatikan.",
+                  "Results are kept locally and shared through a Cloudflare Worker backed by D1, replacing the shut-down original servers.",
+                  "Hasil disimpan lokal dan dibagikan lewat Cloudflare Worker berbasis D1, menggantikan server asli yang sudah dimatikan.",
                 ),
               },
             ],
@@ -1464,17 +1489,17 @@ export const caseStudies = {
               {
                 icon: "monitor",
                 title: tx("PC client", "Klien PC"),
-                body: tx("Submits and reads lap times over HTTPS", "Mengirim dan membaca waktu lap melalui HTTPS"),
+                body: tx("Submits and reads recorded times over HTTPS", "Mengirim dan membaca waktu yang tercatat melalui HTTPS"),
               },
               {
                 icon: "cloud",
                 title: "Cloudflare Worker",
-                body: tx("Leaderboard API for submissions and queries", "API leaderboard untuk pengiriman dan kueri"),
+                body: tx("Result API for submissions and queries", "API hasil untuk pengiriman dan kueri"),
               },
               {
                 icon: "database",
                 title: "Cloudflare D1",
-                body: tx("Serverless SQLite storing leaderboard entries", "SQLite serverless yang menyimpan entri leaderboard"),
+                body: tx("Serverless SQLite storing result entries", "SQLite serverless yang menyimpan entri hasil"),
               },
             ],
           },
@@ -1509,16 +1534,16 @@ export const caseStudies = {
             title: tx("What a release contains", "Isi setiap rilis"),
             items: [
               tx(
-                "Windows x86 .zip and Linux x86 .tar.gz archives, plus an add-on track archive from v1.0.3, each with a published SHA-256 checksum",
-                "Arsip .zip Windows x86 dan .tar.gz Linux x86, ditambah arsip trek add-on sejak v1.0.3, masing-masing dengan checksum SHA-256 yang dipublikasikan",
+                "Windows x86 .zip and Linux x86 .tar.gz archives, plus an extra content archive from v1.0.3, each with a published SHA-256 checksum",
+                "Arsip .zip Windows x86 dan .tar.gz Linux x86, ditambah arsip konten tambahan sejak v1.0.3, masing-masing dengan checksum SHA-256 yang dipublikasikan",
               ),
               tx(
                 "No assets or code of the original application: the port runs from the user's own copy of the iPad release 1.3.4b",
                 "Tanpa aset atau kode aplikasi asli: port berjalan dari salinan rilis iPad 1.3.4b milik pengguna sendiri",
               ),
               tx(
-                "No build-machine paths; the leaderboard receives only a random player number, the name, the vehicle and the lap time",
-                "Tanpa path mesin build; leaderboard hanya menerima nomor pemain acak, nama, kendaraan, dan waktu lap",
+                "No build-machine paths; the result service receives only a random ID, the entered name, the selected vehicle and the recorded time",
+                "Tanpa path mesin build; layanan hasil hanya menerima ID acak, nama yang dimasukkan, kendaraan yang dipilih, dan waktu yang tercatat",
               ),
             ],
           },
